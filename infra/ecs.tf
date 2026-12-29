@@ -22,7 +22,7 @@ resource "aws_iam_role" "ecs_execution" {
 
 resource "aws_iam_role_policy_attachment" "ecs_execution" {
     role = aws_iam_role.ecs_execution.name
-    policy_arn = "arn:aws:iam:aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
+    policy_arn = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
 }
 
 resource "aws_ecs_cluster" "app" {
@@ -75,7 +75,7 @@ resource "aws_ecs_service" "app" {
 
     network_configuration {
         subnets = module.vpc.public_subnets
-        security_groups = [aws_security_group.ecs.id]
+        security_groups = [aws_security_group.alb.id]
         assign_public_ip = true
     }
 
