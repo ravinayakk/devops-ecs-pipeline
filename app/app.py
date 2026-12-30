@@ -1,5 +1,4 @@
 from fastapi import FastAPI
-from fastapi import Response
 
 app = FastAPI()
 
@@ -9,4 +8,4 @@ def root():
 
 @app.get("/health")
 def health():
-    return Response(status_code=500)
+    return {"status": "ok/healthy"}
