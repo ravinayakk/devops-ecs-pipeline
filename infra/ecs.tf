@@ -75,7 +75,7 @@ resource "aws_ecs_service" "app" {
 
     network_configuration {
         subnets = module.vpc.public_subnets
-        security_groups = [aws_security_group.alb.id]
+        security_groups = [aws_security_group.ecs.id]
         assign_public_ip = true
     }
 
