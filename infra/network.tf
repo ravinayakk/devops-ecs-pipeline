@@ -1,45 +1,45 @@
 data "aws_availability_zones" "available" {
-    state = "available"
+  state = "available"
 }
 
 module "vpc" {
-    source = "terraform-aws-modules/vpc/aws"
-    version = "~> 5.0"
+  source  = "terraform-aws-modules/vpc/aws"
+  version = "~> 5.0"
 
-    name = "${var.app_name}-vpc"
-    cidr = "10.0.0.0/16"
+  name = "${var.app_name}-vpc"
+  cidr = "10.0.0.0/16"
 
-    azs = slice(data.aws_availability_zones.available.names, 0, 2)
-    public_subnets = ["10.0.1.0/24", "10.0.2.0/24"]
-    private_subnets = ["10.0.11.0/24", "10.0.12.0/24"]
+  azs             = slice(data.aws_availability_zones.available.names, 0, 2)
+  public_subnets  = ["10.0.1.0/24", "10.0.2.0/24"]
+  private_subnets = ["10.0.11.0/24", "10.0.12.0/24"]
 
-    #skipping nat gateways to save money
-    enable_nat_gateway = false
-    enable_vpn_gateway = false
+  #skipping nat gateways to save money
+  enable_nat_gateway = false
+  enable_vpn_gateway = false
 
-    enable_dns_hostnames = true
-    enable_dns_support = true
+  enable_dns_hostnames = true
+  enable_dns_support   = true
 }
 
 resource "aws_security_group" "alb" {
-    name = "${var.app_name}-alb-sg"
-    description = "Allow HTTP inbound traffic from the internet"
-    vpc_id = module.vpc.vpc_id
+  name        = "${var.app_name}-alb-sg"
+  description = "Allow HTTP inbound traffic from the internet"
+  vpc_id      = module.vpc.vpc_id
 
-    ingress {
-        description = "HTTP from internet"
-        from_port = 80
-        to_port = 80
-        protocol = "tcp"
-        cidr_blocks = ["0.0.0.0/0"]
-    }
+  ingress {
+    description = "HTTP from internet"
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
 
-    egress {
-        from_port = 0
-        to_port = 0
-        protocol = "-1"
-        cidr_blocks = ["0.0.0.0/0"]
-    }
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
 }
 
 resource "aws_security_group" "ecs" {
